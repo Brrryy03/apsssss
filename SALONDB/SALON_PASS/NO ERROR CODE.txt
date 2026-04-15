@@ -1,0 +1,52 @@
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Data.OleDb;
+using System.Drawing;
+using System.Linq;
+using System.Linq.Expressions;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace CLEARANCE_WITH_DB
+{
+    public partial class Form1 : Form
+    {
+        private object ex;
+
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            string connectionString =
+                @"Provider=Microsoft.ACE.OLED.12.0; Data Source =C:\Users\Andrew\Documents\CLEARANCEDB.accdb";
+
+            using (OleDbConnection con = new OleDbConnection(connectionString))
+            {
+                try
+                {
+                    con.Open();
+                    string query = "Insert into [USER]([UNAME],[PWORD] values (?,?)";
+
+                    using (OleDbCommand cmd = new OleDbCommand(query, con))
+                    {
+                        cmd.Parameters.AddWithValue("?", USERNAMETXT.Text);
+                        cmd.Parameters.AddWithValue("?", PASSWORDTXT.Text);
+                        cmd.ExecuteNonQuery();
+
+                        MessageBox.Show("Inserted");
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error:" ex.Message);
+                }
+            }
+        }
+    }
+}
